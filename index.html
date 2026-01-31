@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISEDON'S FAKES</title>
+<style>
+body {
+font-family: 'Courier New', monospace;
+margin: 0;
+padding: 20px;
+background: #0d0d0d;
+color: #0f0;
+background-image: linear-gradient(rgba(0,255,0,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,0,0.03) 1px, transparent 1px);
+background-size: 50px 50px;
+}
+h2 {
+font-size: 36px;
+text-align: center;
+margin: 10px 0 20px;
+text-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+letter-spacing: 4px;
+animation: flicker 3s infinite alternate;
+}
+.disclaimer {
+text-align: center;
+font-weight: bold;
+color: #f00;
+text-shadow: 0 0 10px #f00;
+font-size: 18px;
+margin-bottom: 30px;
+}
+.item {
+margin-bottom: 20px;
+padding: 15px;
+border: 2px solid transparent;
+border-radius: 10px;
+transition: all 0.4s ease;
+position: relative;
+overflow: hidden;
+}
+.item::before {
+content: '';
+position: absolute;
+top: 0; left: -100%;
+width: 100%; height: 100%;
+background: linear-gradient(90deg, transparent, rgba(0,255,0,0.1), transparent);
+transition: 0.7s;
+}
+.item:hover::before { left: 100%; }
+
+label { display: block; margin: 12px 0 6px; font-weight: bold; }
+select, input {
+width: 100%;
+padding: 10px;
+background: #000;
+border: 1px solid #0f0;
+color: #0f0;
+border-radius: 5px;
+box-shadow: 0 0 10px rgba(0,255,0,0.3);
+transition: all 0.3s;
+}
+select:focus, input:focus {
+outline: none;
+box-shadow: 0 0 20px #0f0;
+transform: scale(1.02);
+}
+button[type="submit"] {
+display: block;
+width: 300px;
+margin: 40px auto;
+padding: 15px;
+font-size: 20px;
+font-weight: bold;
+background: #000;
+color: #0f0;
+border: 2px solid #0f0;
+border-radius: 10px;
+cursor: pointer;
+box-shadow: 0 0 20px #0f0;
+animation: pulse 2s infinite;
+transition: all 0.3s;
+}
+button[type="submit"]:hover {
+background: #0f0;
+color: #000;
+box-shadow: 0 0 40px #0f0;
+}
+
+/* Gens counters - top-right and bottom-right */
+#gens-counter-top, #gens-counter-bottom {
+position: fixed;
+background: rgba(0,0,0,0.8);
+border: 2px solid #0f0;
+color: #0f0;
+padding: 10px 20px;
+font-size: 18px;
+font-weight: bold;
+border-radius: 8px;
+z-index: 1000;
+box-shadow: 0 0 15px #0f0;
+}
+#gens-counter-top { top: 20px; right: 20px; }
+#gens-counter-bottom { bottom: 20px; right: 20px; }
+
+/* Preview container */
+.preview-container {
+position: relative;
+display: inline-block;
+max-width: 100%;
+margin-top: 10px;
+}
+
+/* Shared style for preview media (img or video) */
+.preview-media {
+max-width: 100%;
+height: auto;
+border: 1px solid #0f0;
+border-radius: 5px;
+display: block;
+}
+
+/* Hide broken/empty previews */
+.preview-media[hidden], .preview-container:empty {
+display: none;
+}
+
+/* Big gold shiny NEW ribbon to the right of preview for new effects */
+.preview-container.new-effect::after {
+content: "NEW";
+position: absolute;
+top: 50%;
+right: -160px;
+transform: translateY(-50%) rotate(15deg);
+background: linear-gradient(135deg, #ffd700, #ffcc00, #ffd700);
+color: #000;
+font-weight: bold;
+font-size: 64px;
+padding: 20px 50px;
+border-radius: 20px;
+box-shadow: 0 0 50px #ffd700, inset 0 0 25px #fff, 0 0 90px #ffcc00;
+text-transform: uppercase;
+letter-spacing: 8px;
+z-index: 10;
+animation: gold-shine 2s infinite;
+border: 6px solid #000;
+pointer-events: none;
+white-space: nowrap;
+}
+
+@keyframes gold-shine {
+0% { box-shadow: 0 0 50px #ffd700; }
+50% { box-shadow: 0 0 120px #ffd700, 0 0 150px #ffcc00; }
+100% { box-shadow: 0 0 50px #ffd700; }
+}
+
+/* Small gold NEW badge in select dropdown options */
+.new-badge {
+color: #ffd700;
+font-weight: bold;
+text-shadow: 0 0 12px #ffd700;
+margin-left: 12px;
+background: rgba(255,215,0,0.25);
+padding: 4px 10px;
+border-radius: 8px;
+}
+
+/* Category neon colors */
+.blowjobs { border-color: #f00 !important; box-shadow: 0 0 20px #f00; }
+.cumshots { border-color: #fff !important; box-shadow: 0 0 20px #fff; }
+.handjobs { border-color: #00f !important; box-shadow: 0 0 20px #00f; }
+.footjobs { border-color: #a0f !important; box-shadow: 0 0 20px #a0f; }
+.titfuck { border-color: #ff69b4 !important; box-shadow: 0 0 20px #ff69b4; }
+.penetration { border-color: #ff8c00 !important; box-shadow: 0 0 20px #ff8c00; }
+.twerk { border-color: #ff0 !important; box-shadow: 0 0 20px #ff0; }
+.undress { border-color: #0f0 !important; box-shadow: 0 0 20px #0f0; }
+.other { border-color: #0ff !important; box-shadow: 0 0 20px #0ff; }
+.photo-enhancements { border-color: #ffff00 !important; box-shadow: 0 0 20px #ffff00; }
+.video-undress { border-color: #00ffff !important; box-shadow: 0 0 20px #00ffff; }
+
+@keyframes flicker {
+0%,100% { opacity: 1; }
+50% { opacity: 0.8; }
+}
+@keyframes pulse {
+0% { box-shadow: 0 0 20px #0f0; }
+50% { box-shadow: 0 0 40px #0f0; }
+100% { box-shadow: 0 0 20px #0f0; }
+}
+</style>
+</head>
+<body>
+
+<h2>PISEDON'S FAKES</h2>
+<p class="disclaimer">DISCLAIMER - RESULTS DO NOT ALWAYS COME OUT AS PLANNED. PICTURE QUALITY DETERMINES THE QUALITY OF THE RESULT. GIF PREVIEWS ARE REDUCED IN QUALITY TO FIT FORM. OUTPUTS ARE HIGHER QUALITY THAN SHOWN. NO FREE RE-GENS</p>
+
+<!-- Top-right gens counter -->
+<div id="gens-counter-top">Total Gens: <span id="total-gens-top">0</span></div>
+
+<form action="https://formspree.io/f/xyzvkekl" method="POST">
+<div id="order-items"></div>
+
+<!-- Bottom-right gens counter -->
+<div id="gens-counter-bottom">Total Gens: <span id="total-gens-bottom">0</span></div>
+
+<button type="submit">SUBMIT ORDER</button>
+</form>
+
+<script>
+// CLEAN MENU - no (NEW) in names
+const services = {
+"BLOWJOBS": [
+"BBC CHEEK BULDGE_",
+"BBC FISHEYE BLOWJOB",
+"CLOSE UP BWC BJ",
+"BEST ORAL CREAMPIE",
+"GLORY HOLE BJ",
+"POV THREESOME LICK",
+"POV DOUBLE BJ",
+"BBC POV SLOW BJ",
+"MASSIVE COCK LOVER",
+"ASS UP BLOWJOB 2",
+"CUCK BJ V2",
+"BJ3WAY SKIING BBC BJ",
+"POV NO HANDS BJ CUT",
+"HARD BLOWJOB ALT",
+"DOUBLE DUTY BJ",
+"GLORYHOLE BBC STILLS",
+"TWISTING BLOWJOB",
+"BJBBC",
+"GANGBANG TO BUKKAKE",
+"INEXPERIENCED THROAT",
+"SLOPPY BJ V1",
+"ROADHEAD",
+"CONDOM BLOWJOB BWC",
+"BJBBC 2",
+"XXL BBC BJ V4 (LEFT ANGLE)",
+"POVLOOK UP BBC BLOWJOB",
+"FACEFUCK BUKKAKE BWC",
+"CLASSIC BBC BJ V2",
+"BALLS LOVER",
+"NBC BBC BJ",
+"MOUTHFUL BBC FACEFUCK",
+"SWALLOWED V1",
+"HARD BLOWJOB ALT 2",
+"BBC FASCINATION",
+"BBC SLOPPY BJ V1",
+"CLOSE DUO EYE CONTACT BJ",
+"DOUBLE LICK CUM V1",
+"SIZE QUEEN V1"
+],
+"CUMSHOTS": [
+"HUGE CUM BUKKAKE",
+"BUKKAKE CLIPS V2",
+"CUM MOUTHFUL CUT",
+"DOUBLE BLOWJOB CUMSHOT",
+"CUM ON TONGUE",
+"MILKING TABLE",
+"CUM ROPES",
+"CUM HATER",
+"BUKKAKE STILLS",
+"BUKKAKE MANIA",
+"HAIR BUKKAKE",
+"MOUTHFUL TONGUE CUM",
+"CUM ON ASS V2",
+"CUM IN MOUTH 2",
+"XMAS FACIAL",
+"CHRISTMAS CUMSLUT",
+"YOUR SPECIAL CUMSLUT",
+"CUM OF NORTH 2",
+"BBC SUCK AFTER NUT",
+"CUM AFTERMATH",
+"CUM COVERED SMILE",
+"COVERED IN CUM",
+"CUMWALK V2",
+"CUMSHOT TO FACE V2",
+"KNEELING HEADSHOT"
+],
+"HANDJOBS": [
+"DOUBLE BBC HANDJOB",
+"BBC MEASURE FOREARM",
+"HANDJOB CUM IN YOUR FACE",
+"POV HANDJOB FACIAL",
+"BJ3WAY SKIING HJ",
+"SIZE CUCKOLD VS BBC",
+"DUO SMILE HANDJOB CUT",
+"BIG DICK MASSAGE",
+"FINISH HIM HJ",
+"BWC FACE HANDJOB"
+],
+"FOOTJOBS": [
+"SHOW FEET BLACK STOCKINGS",
+"FOOTJOB V2",
+"FOOT TEASE JOI",
+"POV FOOTJOB",
+"FOOT JOB",
+"HANDS AND TOES",
+"HANDS AND TOES V2 CUMSHOT",
+"FOOTJOB & HANDJOB"
+],
+"TITFUCK": [
+"FUCK TITS",
+"TITFUCK CUMSHOT",
+"TITTY FUCK CUT",
+"LAYING SAGGY TIT FUCK CUT",
+"BBC TITFUCK",
+"DOUBLE TITFUCK V2"
+],
+"PENETRATION": [
+"FRONT VIEW DOGGY 2",
+"FRONT VIEW PRONE BBC",
+"ANAL CUT DOGGY",
+"OILY DOGGYSTYLE",
+"BBC SPITROAST",
+"2 GIRL DBL BBC DOGGY",
+"CLOSE UP MISSIONARY_",
+"YOU FUCK HER MISSIONARY_",
+"BBC DOUBLE PEN V2",
+"ANAL SIDEWAYS",
+"PENETRATION STILLS",
+"BBC REVERSE COWGIRL",
+"LOOK BACK",
+"ANAL DOGGY W_ FRIEND",
+"CLOSE MISSIONARY CUT",
+"INTIMATE STROKING",
+"BBC DOGGY ANAL ALT 3",
+"DOGGY ANAL ALT V6",
+"BBC STANDING FUCK",
+"MISSIONARY ANAL V2 BBC",
+"TEEN ANAL FIDELITY FUCK",
+"CLOSE UP COWGIRL BWC",
+"BROKEN SLUT ROUGH DOGGY",
+"ROUGH DOGGY PLOWCAM",
+"CLOSE UP COWGIRL V2"
+],
+"TWERK_X_DANCE": [
+"TWERK V7",
+"TWERK V8",
+"PHUOT HON TIKTOK DANCE",
+"LEG RAISE TWERK V2",
+"TWERK V9",
+"ASS CLAP V2",
+"BIGBANK TIKTOK",
+"SHAKE THAT ASS"
+],
+"UNDRESS": [
+"UNDRESS V4",
+"JIGGLE TITS WALK",
+"TITTY DROP",
+"TIT REVEAL PLAY",
+"FLUID BOOB SHAKE",
+"SHIRT OFF",
+"TIT TO ASS REVEAL",
+"ASS SIDE",
+"THE POSE",
+"GETTING NAKED V1",
+"2 GIRL UNDRESS FRENCH KISS",
+"NUDE BOUNCE",
+"THONG TEASE 2",
+"NUDE SNAP",
+"SHOW BARE ASS",
+"PETITE UNDRESS HD"
+],
+"OTHER": [
+"DROOL AHEAGO_",
+"COCK SHOCK BWC",
+"GET ON KNEES V2",
+"CUCK QUEEN HJ TRIBUTE",
+"TABLET CUMTRIBUTE",
+"THIGH JOB V2",
+"REVERSE FACE RIDE",
+"BBC ON ASS",
+"BBC COCKSHOCK V2",
+"EYE CONTACT RIM JOB",
+"2 GIRLS SHOWER",
+"CUM ON HER IMAGE"
+],
+"PHOTO ENHANCEMENTS": ["photo enhancement"],
+"VIDEO UNDRESS": ["Undress Any Video!"]
+};
+
+// New effects get big ribbon + small badge
+const newEffects = [
+"BBC FASCINATION",
+"BBC SLOPPY BJ V1",
+"CLOSE DUO EYE CONTACT BJ",
+"DOUBLE LICK CUM V1",
+"SIZE QUEEN V1",
+"CUMSHOT TO FACE V2",
+"KNEELING HEADSHOT",
+"FOOTJOB & HANDJOB",
+"NUDE SNAP",
+"SHOW BARE ASS",
+"PETITE UNDRESS HD",
+"BWC FACE HANDJOB",
+"BROKEN SLUT ROUGH DOGGY",
+"ROUGH DOGGY PLOWCAM",
+"CLOSE UP COWGIRL V2"
+];
+
+// BASE URL for raw GitHub files
+const PREVIEW_BASE_URL = "https://raw.githubusercontent.com/pisedonsfxkes/Test-Form-1-16/main/";
+
+// Helper to sanitize filename
+function getBaseFilename(effectName) {
+return effectName.replace(/ /g, '%20').replace(/&/g, '%26').replace(/_/g, '%5F');
+}
+
+function addItem(index) {
+const container = document.getElementById("order-items");
+const itemDiv = document.createElement("div");
+itemDiv.className = "item";
+
+const serviceLabel = document.createElement("label");
+serviceLabel.innerText = "Select Service:";
+const serviceSelect = document.createElement("select");
+serviceSelect.name = "service_" + index;
+serviceSelect.innerHTML = "<option value=''>--Select Service--</option>";
+for (let s in services) {
+const opt = document.createElement("option");
+opt.value = s; opt.text = s;
+serviceSelect.add(opt);
+}
+
+const optionLabel = document.createElement("label");
+optionLabel.innerText = "Select Option:";
+const optionSelect = document.createElement("select");
+optionSelect.name = "option_" + index;
+optionSelect.innerHTML = "<option value=''>--Select Option--</option>";
+optionSelect.disabled = true;
+
+const qtyLabel = document.createElement("label");
+qtyLabel.innerText = "Quantity:";
+const qtyInput = document.createElement("input");
+qtyInput.type = "number"; qtyInput.min = 1; qtyInput.name = "quantity_" + index;
+qtyInput.style.display = "none";
+
+const secLabel = document.createElement("label");
+secLabel.innerText = "Seconds:";
+const secInput = document.createElement("input");
+secInput.type = "text"; secInput.placeholder = "e.g. 8-12"; secInput.name = "seconds_" + index;
+secInput.style.display = "none";
+
+itemDiv.append(serviceLabel, serviceSelect, optionLabel, optionSelect, qtyLabel, qtyInput, secLabel, secInput);
+container.appendChild(itemDiv);
+
+serviceSelect.addEventListener("change", function() {
+optionSelect.innerHTML = "<option value=''>--Select Option--</option>";
+itemDiv.className = "item";
+itemDiv.classList.remove("new-effect");
+
+if (this.value) {
+services[this.value].forEach(optName => {
+const opt = document.createElement("option");
+opt.value = optName;
+opt.textContent = optName;
+if (newEffects.includes(optName)) {
+const badge = document.createElement("span");
+badge.className = "new-badge";
+badge.textContent = " NEW";
+opt.appendChild(badge);
+}
+optionSelect.add(opt);
+});
+optionSelect.disabled = false;
+
+switch(this.value) {
+case "BLOWJOBS": itemDiv.classList.add("blowjobs"); break;
+case "CUMSHOTS": itemDiv.classList.add("cumshots"); break;
+case "HANDJOBS": itemDiv.classList.add("handjobs"); break;
+case "FOOTJOBS": itemDiv.classList.add("footjobs"); break;
+case "TITFUCK": itemDiv.classList.add("titfuck"); break;
+case "PENETRATION": itemDiv.classList.add("penetration"); break;
+case "TWERK_X_DANCE": itemDiv.classList.add("twerk"); break;
+case "UNDRESS": itemDiv.classList.add("undress"); break;
+case "OTHER": itemDiv.classList.add("other"); break;
+case "PHOTO ENHANCEMENTS": itemDiv.classList.add("photo-enhancements"); break;
+case "VIDEO UNDRESS": itemDiv.classList.add("video-undress"); break;
+}
+} else {
+optionSelect.disabled = true;
+qtyInput.style.display = secInput.style.display = "none";
+const previewContainer = itemDiv.querySelector('.preview-container');
+if (previewContainer) previewContainer.remove();
+itemDiv.classList.remove("new-effect");
+}
+});
+
+optionSelect.addEventListener("change", function() {
+if (this.value) {
+qtyInput.style.display = "block";
+if (serviceSelect.value !== "PHOTO ENHANCEMENTS") {
+secInput.style.display = "block";
+} else {
+secInput.style.display = "none";
+}
+
+let previewContainer = itemDiv.querySelector('.preview-container');
+if (!previewContainer) {
+previewContainer = document.createElement('div');
+previewContainer.className = 'preview-container';
+itemDiv.appendChild(previewContainer);
+}
+
+previewContainer.innerHTML = '';
+
+const base = getBaseFilename(this.value);
+const gifUrl = PREVIEW_BASE_URL + base + '.GIF?v=' + Date.now();
+
+// Try GIF first
+const img = document.createElement('img');
+img.className = 'preview-media';
+img.alt = this.value;
+img.src = gifUrl;
+previewContainer.appendChild(img);
+
+img.onerror = () => {
+// GIF failed → try video
+img.remove();
+
+const video = document.createElement('video');
+video.className = 'preview-media';
+video.autoplay = true;
+video.loop = true;
+video.muted = true;
+video.playsinline = true;
+video.controls = true;
+previewContainer.appendChild(video);
+
+// Try .mov first
+video.src = PREVIEW_BASE_URL + base + '.mov?v=' + Date.now();
+
+video.onerror = () => {
+// .mov failed → try .mp4
+video.src = PREVIEW_BASE_URL + base + '.mp4?v=' + Date.now();
+};
+};
+
+// Apply ribbon if new
+if (newEffects.includes(this.value)) {
+itemDiv.classList.add("new-effect");
+} else {
+itemDiv.classList.remove("new-effect");
+}
+
+} else {
+qtyInput.style.display = secInput.style.display = "none";
+const previewContainer = itemDiv.querySelector('.preview-container');
+if (previewContainer) previewContainer.remove();
+itemDiv.classList.remove("new-effect");
+}
+
+calculateTotalGens();
+});
+
+qtyInput.addEventListener("input", calculateTotalGens);
+secInput.addEventListener("input", calculateTotalGens);
+}
+
+// Preload 200 items
+for(let i = 1; i <= 200; i++) addItem(i);
+
+// Live gens counter
+function calculateTotalGens() {
+let total = 0;
+document.querySelectorAll('#order-items .item').forEach(item => {
+const qty = parseFloat(item.querySelector('input[name^="quantity_"]')?.value || 0);
+const secs = parseFloat(item.querySelector('input[name^="seconds_"]')?.value || 0);
+if (qty > 0 && secs > 0) {
+total += qty * (secs / 5);
+}
+});
+document.getElementById('total-gens-top').innerText = Math.floor(total);
+document.getElementById('total-gens-bottom').innerText = Math.floor(total);
+}
+</script>
+</body>
+</html>
